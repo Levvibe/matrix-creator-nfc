@@ -1,5 +1,7 @@
 # Install MATRIX Creator NFC
 
+For the simpler command sequence and troubleshooting, see the [quick start](QUICKSTART.md). The companion [Pi Stack](https://github.com/Levvibe/matrix-creator-pi-stack) covers stock hardware setup. A fresh stock install must still match the NFC fingerprint below.
+
 ## 1. Check the stock setup
 
 Use a MATRIX Creator with a working stock initializer and MATRIX core and microphone modules. The tested host was a Pi 3 Model B running armhf Bookworm with kernel 6.12.62+rpt-rpi-v7. Prepare recovery access or keep a spare working SD card. Stop or close apps using the MATRIX hardware before the trial and activation. Audio checks need exclusive access to the microphone PCM.
@@ -18,7 +20,7 @@ arecord -l
 sudo sha256sum /usr/local/sbin/matrixio-initialize /usr/local/lib/matrixio/system_creator.bit
 ~~~
 
-The stock fingerprint guard requires the following values. It stops before changing firmware if the layout or hashes differ.
+The read-only `bash setup.sh preflight` performs these stock compatibility checks together. The stock fingerprint guard requires the following values. It stops before changing firmware if the layout or hashes differ.
 
 | File | SHA-256 |
 | --- | --- |
